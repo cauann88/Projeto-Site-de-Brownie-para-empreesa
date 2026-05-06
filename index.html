@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brownie & Brownie — Brasília-DF</title>
+
+<!-- Fontes -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Cursor personalizado -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp flutuante -->
+<a href="https://wa.me/5561999999999?text=Olá! Gostaria de fazer um pedido 🍫" class="whatsapp-float" target="_blank" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Brownie <span>&</span> Brownie</a>
+  <ul class="nav-links">
+    <li><a href="#historia">História</a></li>
+    <li><a href="#servicos">Cardápio</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#encomendar">Encomendar</a></li>
+    <li><a href="#feedback">Clientes</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+    <li><a href="#encomendar" class="nav-cta">Fazer Pedido</a></li>
+  </ul>
+  <button class="burger" id="burgerBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Menu mobile -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#historia" class="mobile-link">História</a>
+  <a href="#servicos" class="mobile-link">Cardápio</a>
+  <a href="#galeria" class="mobile-link">Galeria</a>
+  <a href="#encomendar" class="mobile-link">Encomendar</a>
+  <a href="#feedback" class="mobile-link">Clientes</a>
+  <a href="#localizacao" class="mobile-link">Localização</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag" id="heroTag">Brasília · DF</p>
+    <h1 class="hero-title" id="heroTitle">
+      Feito com<br><em>amor</em> &amp;<br>chocolate
+    </h1>
+    <p class="hero-subtitle" id="heroSubtitle">
+      Brownies artesanais que conquistam a cada mordida. Ingredientes selecionados, receita única, sabor inesquecível.
+    </p>
+    <div class="hero-btns" id="heroBtns">
+      <a href="#encomendar" class="btn-primary">Fazer Pedido</a>
+      <a href="#servicos" class="btn-outline">Ver Cardápio</a>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div>
+        <div class="hero-stat-n">500+</div>
+        <div class="hero-stat-l">Clientes Felizes</div>
+      </div>
+      <div>
+        <div class="hero-stat-n">12</div>
+        <div class="hero-stat-l">Sabores</div>
+      </div>
+      <div>
+        <div class="hero-stat-n">4.9★</div>
+        <div class="hero-stat-l">Avaliação</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right" id="heroRight">
+    <img src="brownie1.jpg" alt="Brownies artesanais Brownie & Brownie" class="hero-img-bg"/>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-badge">Feito na hora para você</div>
+    <div class="hero-scroll">
+      <span class="hero-scroll-line"></span>
+      Deslize
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HISTÓRIA ═══ -->
+<section id="historia">
+  <div class="container">
+    <div class="historia-grid">
+      <div class="historia-visual">
+        <div class="historia-year-tag">2018</div>
+        <div class="historia-img-main">
+          <img src="brownie2.jpg" alt="Brownie artesanal" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,23,20,0.35) 0%,transparent 60%)"></div>
+          <div style="position:absolute;bottom:2rem;left:2rem;color:white;font-family:var(--font-display);font-size:1.4rem;font-style:italic;font-weight:300;z-index:1">receita da vovó</div>
+        </div>
+        <div class="historia-img-accent" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+          <img src="brownie3.jpg" alt="Detalhe brownie" style="width:100%;height:65%;object-fit:cover;flex-shrink:0;"/>
+          <span style="padding:1rem;font-family:var(--font-display);font-size:0.95rem;color:var(--contrast);font-style:italic;line-height:1.4;display:block">"O melhor brownie que já comi em Brasília"</span>
+        </div>
+      </div>
+      <div class="historia-text">
+        <p class="section-tag">Nossa História</p>
+        <h2 class="section-title" style="margin-bottom:1.5rem">
+          Uma receita de <em>família</em>,<br>uma paixão que virou negócio
+        </h2>
+        <div class="historia-divider"></div>
+        <p>
+          "Desde criança, a cozinha era meu lugar favorito. Aprendi a fazer brownies com minha avó, e aquela receita simples virou a minha maior paixão."
+        </p>
+        <p>
+          Em 2018, o que começou como uma gentileza para amigos e família rapidamente virou algo maior. As encomendas cresceram, os elogios também — e a Brownie & Brownie nasceu oficialmente no Guará, Brasília.
+        </p>
+        <p>
+          Cada brownie é feito à mão, com chocolate belga, manteiga de qualidade e muito cuidado. Não usamos conservantes, não usamos atalhos. Só o melhor, sempre.
+        </p>
+        <a href="#encomendar" class="btn-primary" style="margin-top:0.5rem">Experimentar agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CARDÁPIO ═══ -->
+<section id="servicos" aria-label="Cardápio de produtos">
+  <div class="container">
+    <p class="section-tag">Cardápio</p>
+    <h2 class="section-title">Nossos <em>sabores</em></h2>
+    <p class="servicos-intro">
+      Cada item é feito com carinho e ingredientes selecionados. Encomende o seu favorito ou monte uma caixa variada.
+    </p>
+
+    <div class="cardapio-grid" id="cardapioGrid">
+
+      <!-- Bem Casado -->
+      <article class="cardapio-card">
+        <div class="cardapio-img-wrap">
+          <img
+            src="brownie6.jpg"
+            alt="Bem Casado artesanal Brownie & Brownie"
+            loading="lazy"
+            width="400" height="300"
+          />
+          <div class="cardapio-overlay">
+            <a href="#encomendar" class="cardapio-cta">Encomendar</a>
+          </div>
+        </div>
+        <div class="cardapio-body">
+          <span class="cardapio-num">01</span>
+          <h3 class="cardapio-name">Bem Casado</h3>
+          <p class="cardapio-desc">Dois discos de brownie unidos por recheio cremoso. Perfeito para lembranças e eventos especiais.</p>
+          <span class="cardapio-price">Consulte o valor</span>
+        </div>
+      </article>
+
+      <!-- Brownies Personalizados -->
+      <article class="cardapio-card">
+        <div class="cardapio-img-wrap">
+          <img
+            src="brownie7.jpg"
+            alt="Brownies personalizados Brownie & Brownie"
+            loading="lazy"
+            width="400" height="300"
+          />
+          <div class="cardapio-overlay">
+            <a href="#encomendar" class="cardapio-cta">Encomendar</a>
+          </div>
+        </div>
+        <div class="cardapio-body">
+          <span class="cardapio-num">02</span>
+          <h3 class="cardapio-name">Brownies Personalizados</h3>
+          <p class="cardapio-desc">Com a sua mensagem, logo ou decoração especial. Ideal para datas comemorativas e presentes únicos.</p>
+          <span class="cardapio-price">Consulte o valor</span>
+        </div>
+      </article>
+
+      <!-- Brownie Recheado com Pistache -->
+      <article class="cardapio-card">
+        <div class="cardapio-img-wrap">
+          <img
+            src="brownie11.jpg"
+            alt="Brownie recheado com pistache Brownie & Brownie"
+            loading="lazy"
+            width="400" height="300"
+          />
+          <div class="cardapio-overlay">
+            <a href="#encomendar" class="cardapio-cta">Encomendar</a>
+          </div>
+        </div>
+        <div class="cardapio-body">
+          <span class="cardapio-num">03</span>
+          <h3 class="cardapio-name">Brownie Recheado com Pistache</h3>
+          <p class="cardapio-desc">Massa de chocolate belga com recheio generoso de creme de pistache. Sofisticado e irresistível.</p>
+          <span class="cardapio-price">Consulte o valor</span>
+        </div>
+      </article>
+
+      <!-- Bem Casado de Maracujá -->
+      <article class="cardapio-card">
+        <div class="cardapio-img-wrap">
+          <img
+            src="maracuja.jpg"
+            alt="Bem Casado de Maracujá Brownie & Brownie"
+            loading="lazy"
+            width="400" height="300"
+          />
+          <div class="cardapio-overlay">
+            <a href="#encomendar" class="cardapio-cta">Encomendar</a>
+          </div>
+        </div>
+        <div class="cardapio-body">
+          <span class="cardapio-num">04</span>
+          <h3 class="cardapio-name">Bem Casado de Maracujá</h3>
+          <p class="cardapio-desc">A acidez tropical do maracujá encontra a suavidade do brownie. Uma combinação surpreendente e deliciosa.</p>
+          <span class="cardapio-price">Consulte o valor</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALERIA — CARROSSEL ═══ -->
+<section id="galeria" aria-label="Galeria de fotos">
+  <div class="container">
+    <p class="section-tag">Galeria</p>
+    <h2 class="section-title">Nossa <em>essência</em> em fotos</h2>
+    <p class="galeria-intro">
+      Cada foto conta um pedaço da nossa história. Feito à mão, com amor, do Guará para Brasília.
+    </p>
+  </div>
+
+  <div class="car-wrap" id="carWrap">
+
+    <!-- Slides -->
+    <div class="car-slides" id="carSlides">
+
+      <div class="car-slide car-slide--active" data-index="0">
+        <img src="brownie5card.jpg" alt="Brownie artesanal Brownie & Brownie" loading="eager"/>
+        <div class="car-overlay"></div>
+        <div class="car-caption">
+          <span class="car-tag">Artesanal</span>
+          <strong>Feito com amor</strong>
+          <p>Cada brownie sai das nossas mãos com cuidado e dedicação.</p>
+        </div>
+      </div>
+
+      <div class="car-slide" data-index="1">
+        <img src="brownie4.jpg" alt="Brownies fresquinhos Brownie & Brownie" loading="lazy"/>
+        <div class="car-overlay"></div>
+        <div class="car-caption">
+          <span class="car-tag">Fresquinho</span>
+          <strong>Saindo do forno</strong>
+          <p>Preparamos cada encomenda no dia, garantindo frescor e sabor únicos.</p>
+        </div>
+      </div>
+
+      <div class="car-slide" data-index="2">
+        <img src="bella.jpg" alt="A história da Brownie & Brownie — Guará, Brasília" loading="lazy"/>
+        <div class="car-overlay"></div>
+        <div class="car-caption">
+          <span class="car-tag">Nossa história</span>
+          <strong>A alma do negócio</strong>
+          <p>Uma paixão que começou na cozinha de casa e conquistou o Guará.</p>
+        </div>
+      </div>
+
+      <div class="car-slide" data-index="3">
+        <img src="chocolate.jpg" alt="Chocolate belga — ingrediente principal Brownie & Brownie" loading="lazy"/>
+        <div class="car-overlay"></div>
+        <div class="car-caption">
+          <span class="car-tag">Ingredientes</span>
+          <strong>Chocolate belga</strong>
+          <p>Só os melhores ingredientes entram na nossa receita. Sem compromissos.</p>
+        </div>
+      </div>
+
+    </div><!-- /car-slides -->
+
+    <!-- Setas -->
+    <button class="car-btn car-btn--prev" id="carPrev" aria-label="Slide anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="car-btn car-btn--next" id="carNext" aria-label="Próximo slide">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- Dots -->
+    <div class="car-dots" id="carDots">
+      <button class="car-dot car-dot--active" data-i="0" aria-label="Slide 1"></button>
+      <button class="car-dot" data-i="1" aria-label="Slide 2"></button>
+      <button class="car-dot" data-i="2" aria-label="Slide 3"></button>
+      <button class="car-dot" data-i="3" aria-label="Slide 4"></button>
+    </div>
+
+    <!-- Progresso -->
+    <div class="car-progress"><div class="car-progress-fill" id="carFill"></div></div>
+
+    <!-- Contador -->
+    <div class="car-counter">
+      <span id="carNum">01</span><span class="car-counter-sep">/</span><span>04</span>
+    </div>
+
+  </div><!-- /car-wrap -->
+</section>
+
+<!-- ═══ COMO ENCOMENDAR ═══ -->
+<section id="encomendar">
+  <div class="container">
+    <div class="encomendar-grid">
+      <div>
+        <p class="section-tag">Como Encomendar</p>
+        <h2 class="section-title">Simples como<br><em>deve ser</em></h2>
+        <div class="steps" id="stepsContainer">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h4>Escolha seus sabores</h4>
+              <p>Selecione os sabores e a quantidade. Disponível em caixas de 6, 9 ou 12 unidades, ou avulso.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h4>Preencha o formulário</h4>
+              <p>Nos diga seu nome, contato, data desejada e qualquer personalização especial.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h4>Confirme e pague</h4>
+              <p>Entraremos em contato em até 2h para confirmar disponibilidade e enviar os dados de pagamento.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <h4>Retire ou receba</h4>
+              <p>Retirada no Guará, Brasília-DF ou entrega via motoboy para a região. Fresquinho e embalado com carinho.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="encomendar-form-wrap">
+        <h3 class="form-title">Fazer Pedido</h3>
+        <p class="form-subtitle">Prazo mínimo de 48h para encomendas.</p>
+        <form id="orderForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Seu nome</label>
+              <input type="text" id="nome" placeholder="Maria Silva" required/>
+            </div>
+            <div class="form-group">
+              <label for="tel">WhatsApp</label>
+              <input type="tel" id="tel" placeholder="(61) 99999-9999" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="sabor">Sabor(es)</label>
+            <select id="sabor" required>
+              <option value="">Selecione o sabor principal…</option>
+              <option>Clássico Belga</option>
+              <option>Nutella & Avelã</option>
+              <option>Red Velvet</option>
+              <option>Caramelo Salgado</option>
+              <option>Caixa Variada</option>
+              <option>Corporativo / Evento</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qtd">Quantidade</label>
+              <select id="qtd">
+                <option>6 unidades</option>
+                <option>9 unidades</option>
+                <option selected>12 unidades</option>
+                <option>20+ unidades</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="data">Data desejada</label>
+              <input type="date" id="data" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="obs">Observações</label>
+            <textarea id="obs" placeholder="Intolerâncias, personalização, mensagem para presente…"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar Pedido →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEEDBACK ═══ -->
+<section id="feedback">
+  <div class="container">
+    <div class="feedback-header">
+      <div>
+        <p class="section-tag">Depoimentos</p>
+        <h2 class="section-title">O que nossos<br><em>clientes</em> dizem</h2>
+      </div>
+      <div class="feedback-nav">
+        <button class="fb-btn" id="fbPrev">←</button>
+        <button class="fb-btn" id="fbNext">→</button>
+      </div>
+    </div>
+    <div style="overflow:hidden">
+      <div class="feedback-track" id="feedbackTrack">
+        <div class="feedback-card">
+          <span class="feedback-quote">"</span>
+          <p class="feedback-text">O brownie de Nutella é literalmente o melhor que já comi. Encomendei para o aniversário da minha filha e todo mundo pediu contato. Voltarei sempre!</p>
+          <div class="feedback-author">
+            <div class="fb-avatar">A</div>
+            <div>
+              <div class="fb-stars">★★★★★</div>
+              <div class="fb-name">Ana Paula Rocha</div>
+              <div class="fb-location">Asa Norte, Brasília-DF</div>
+            </div>
+          </div>
+        </div>
+        <div class="feedback-card">
+          <span class="feedback-quote">"</span>
+          <p class="feedback-text">Encomendamos 60 unidades para um evento corporativo e ficou impecável. Embalagem linda, sabor incrível e entrega no prazo. Parabéns!</p>
+          <div class="feedback-author">
+            <div class="fb-avatar">C</div>
+            <div>
+              <div class="fb-stars">★★★★★</div>
+              <div class="fb-name">Carlos Menezes</div>
+              <div class="fb-location">Sudoeste, Brasília-DF</div>
+            </div>
+          </div>
+        </div>
+        <div class="feedback-card">
+          <span class="feedback-quote">"</span>
+          <p class="feedback-text">O caramelo salgado me surpreendeu demais. Textura perfeita, não é enjoativo. Já indiquei para toda minha família. 10/10.</p>
+          <div class="feedback-author">
+            <div class="fb-avatar">J</div>
+            <div>
+              <div class="fb-stars">★★★★★</div>
+              <div class="fb-name">Juliana Ferreira</div>
+              <div class="fb-location">Lago Sul, Brasília-DF</div>
+            </div>
+          </div>
+        </div>
+        <div class="feedback-card">
+          <span class="feedback-quote">"</span>
+          <p class="feedback-text">Moro em Brasília há 15 anos e nunca tinha provado brownie tão bom. O clássico belga é simplesmente perfeito. Vicio total.</p>
+          <div class="feedback-author">
+            <div class="fb-avatar">R</div>
+            <div>
+              <div class="fb-stars">★★★★★</div>
+              <div class="fb-name">Ricardo Alves</div>
+              <div class="fb-location">Guará, Brasília-DF</div>
+            </div>
+          </div>
+        </div>
+        <div class="feedback-card">
+          <span class="feedback-quote">"</span>
+          <p class="feedback-text">Presente perfeito! A caixa personalizada ficou linda e o brownie de red velvet foi um sucesso. Atendimento super atencioso e entrega rápida.</p>
+          <div class="feedback-author">
+            <div class="fb-avatar">M</div>
+            <div>
+              <div class="fb-stars">★★★★★</div>
+              <div class="fb-name">Mariana Costa</div>
+              <div class="fb-location">Águas Claras, DF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCALIZAÇÃO ═══ -->
+<section id="localizacao">
+  <div class="container">
+    <p class="section-tag">Onde Estamos</p>
+    <h2 class="section-title">Guará, <em>Brasília-DF</em></h2>
+    <div class="localizacao-grid">
+      <div class="localizacao-info">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Endereço</div>
+            <div class="info-value">Guará, Brasília — DF<br><span style="font-size:0.85rem;color:var(--beige-dark)">Endereço exato via WhatsApp</span></div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Funcionamento</div>
+            <div class="info-value">Seg – Sex: 9h às 18h<br>Sáb: 9h às 14h</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div>
+            <div class="info-label">Contato</div>
+            <div class="info-value">(61) 99999-9999<br>@browniebrowniebsb</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🚚</div>
+          <div>
+            <div class="info-label">Entrega</div>
+            <div class="info-value">Guará e regiões do DF<br><span style="font-size:0.85rem;color:var(--beige-dark)">Taxa conforme distância</span></div>
+          </div>
+        </div>
+        <a href="https://wa.me/5561999999999" target="_blank" class="btn-primary" style="margin-top:0.5rem;display:inline-block">
+          Falar no WhatsApp →
+        </a>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15394.123456789!2d-48.0000!3d-15.8200!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935bcd5a28558a23%3A0x2a3c2e8e8b1c4b5a!2sGuar%C3%A1%2C%20Bras%C3%ADlia%20-%20DF!5e0!3m2!1spt-BR!2sbr!4v1"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+        <div class="map-overlay-label">Guará · Brasília-DF</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">Brownie <span>&</span> Brownie</a>
+        <p>Brownies artesanais feitos com amor, chocolate belga e a receita que conquistou Brasília desde 2018.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="#historia">Nossa História</a></li>
+          <li><a href="#servicos">Cardápio</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#encomendar">Encomendar</a></li>
+          <li><a href="#feedback">Depoimentos</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="https://wa.me/5561999999999">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="mailto:contato@browniebrownie.com.br">E-mail</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Brownie & Brownie · Brasília-DF · Todos os direitos reservados</p>
+      <div class="social-links">
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">fb</a>
+        <a href="#" class="social-link">wa</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="script.js"></script>
+</body>
+</html>
